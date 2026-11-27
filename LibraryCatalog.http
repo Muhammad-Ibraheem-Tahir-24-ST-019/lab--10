@@ -1,0 +1,46 @@
+@LibraryCatalog_HostAddress = http://localhost:5145
+
+### Get all books
+GET {{LibraryCatalog_HostAddress}}/api/books
+Accept: application/json
+
+### Filter books by category
+GET {{LibraryCatalog_HostAddress}}/api/books?category=Computer%20Science
+Accept: application/json
+
+### Search books by title, author, or ISBN
+GET {{LibraryCatalog_HostAddress}}/api/books?search=Martin
+Accept: application/json
+
+### Get a single book by ID
+GET {{LibraryCatalog_HostAddress}}/api/books/1
+Accept: application/json
+
+### Add a new book (returns 201 Created and Location header)
+POST {{LibraryCatalog_HostAddress}}/api/books
+Content-Type: application/json
+
+{
+  "title": "The Pragmatic Programmer",
+  "author": "Andrew Hunt and David Thomas",
+  "isbn": "9780135957059",
+  "category": "Software Engineering",
+  "publishedYear": 2019,
+  "copiesAvailable": 5
+}
+
+### Update an existing book (returns 200 OK with updated book)
+PUT {{LibraryCatalog_HostAddress}}/api/books/1
+Content-Type: application/json
+
+{
+  "title": "Clean Code (Updated Edition)",
+  "author": "Robert C. Martin",
+  "isbn": "9780132350884",
+  "category": "Software Engineering",
+  "publishedYear": 2008,
+  "copiesAvailable": 8
+}
+
+### Delete a book (returns 204 No Content)
+DELETE {{LibraryCatalog_HostAddress}}/api/books/1
